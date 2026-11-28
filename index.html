@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPAPHRAS MUUO PORTFOLIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Base & Theme Variables (Deep Navy-Slate & Violet-Indigo Palette)
+       ========================================================================== */
+    :root {
+      --bg-primary: #0c1324;
+      --bg-secondary: #10192f;
+      --bg-card: rgba(17, 26, 48, 0.78);
+      --bg-card-solid: #111a30;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(129, 140, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --violet-start: #7c3aed;
+      --violet-mid: #8b5cf6;
+      --indigo-end: #818cf8;
+      --nav-violet: #a855f7;
+      --radius-pill: 9999px;
+      --radius-card: 18px;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Subtle Ambient Radial Glow matching reference background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      left: -140px;
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -220px;
+      right: -120px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       Floating Pill Navigation Bar (Split Links + Centered Emblem + CTA Pill)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px 0 12px;
+      background: linear-gradient(180deg, rgba(12, 19, 36, 0.92) 0%, rgba(12, 19, 36, 0) 100%);
+      pointer-events: none;
+    }
+
+    .nav-pill-bar {
+      pointer-events: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 6px 6px 6px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(241, 245, 249, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      flex: 1;
+    }
+
+    .nav-group-left {
+      justify-content: flex-start;
+      padding-right: 48px;
+    }
+
+    .nav-group-right {
+      justify-content: flex-end;
+      padding-left: 48px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1e293b;
+      white-space: nowrap;
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: #0f172a;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-link.active {
+      background: #141726;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(20, 23, 38, 0.25);
+    }
+
+    /* Centered Overflowing Brand Emblem */
+    .brand-emblem {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+      padding: 4px;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.45), 0 0 0 3px rgba(124, 58, 237, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .brand-emblem:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 14px 32px rgba(124, 58, 237, 0.45), 0 0 0 3px rgba(139, 92, 246, 0.55);
+    }
+
+    .brand-emblem-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #8b5cf6 0%, #4f46e5 55%, #1e1b4b 100%);
+      border: 2px solid #ea580c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .brand-emblem-initials {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-emblem-sub {
+      font-size: 0.48rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fed7aa;
+      margin-top: 2px;
+    }
+
+    /* Right Prominent CTA Pill matching reference */
+    .nav-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ea580c 0%, #d95d1e 100%);
+      box-shadow: 0 6px 16px rgba(217, 93, 30, 0.35);
+      white-space: nowrap;
+      transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .nav-cta-pill:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(217, 93, 30, 0.48);
+    }
+
+    /* Mobile Hamburger Button */
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #0f172a;
+      background: rgba(15, 23, 42, 0.07);
+      transition: background var(--transition-fast);
+    }
+
+    .mobile-toggle:hover {
+      background: rgba(15, 23, 42, 0.14);
+    }
+
+    .mobile-drawer {
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      margin-top: 14px;
+      padding: 14px;
+      gap: 6px;
+      border-radius: 22px;
+      background: rgba(241, 245, 249, 0.98);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e293b;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active {
+      background: #141726;
+      color: #ffffff;
+    }
+
+    .mobile-drawer a.mobile-cta-link {
+      background: linear-gradient(135deg, #ea580c 0%, #d95d1e 100%);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       Hero Section (#home)
+       ========================================================================== */
+    .hero-section {
+      min-height: calc(100vh - 88px);
+      display: flex;
+      align-items: center;
+      padding: 48px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-name-gradient {
+      background: linear-gradient(90deg, #6d28d9 0%, #7c3aed 42%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #f1f5f9;
+      margin-bottom: 18px;
+    }
+
+    .hero-bio {
+      font-size: 0.975rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 470px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 100%);
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary-pill:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 10px 26px rgba(124, 58, 237, 0.48);
+    }
+
+    .btn-secondary-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn-secondary-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(99, 102, 241, 0.14);
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+
+    /* Social Icons Row */
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+      transition: transform var(--transition-fast), color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      color: #ffffff;
+      background: rgba(124, 58, 237, 0.25);
+      border-color: rgba(139, 92, 246, 0.55);
+    }
+
+    .social-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* Right Circular Avatar Frame */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: clamp(250px, 28vw, 330px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(145deg, rgba(129, 140, 248, 0.22), rgba(124, 58, 237, 0.08), rgba(15, 23, 42, 0.6));
+      box-shadow: 0 0 55px rgba(79, 70, 229, 0.2), 0 22px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      background: #1b243b;
+      border: 2px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      transform: scale(1.22);
+      transform-origin: center 14%;
+    }
+
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      background: linear-gradient(135deg, #1e293b 0%, #2e1065 100%);
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .avatar-fallback span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+    }
+
+    /* ==========================================================================
+       Companion Sections (#about, #skills, #projects, #contact)
+       ========================================================================== */
+    .section-block {
+      padding: 88px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .section-header {
+      margin-bottom: 42px;
+      max-width: 620px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a78bfa;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.975rem;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 0.9625rem;
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(12, 19, 36, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .highlight-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--violet-start), var(--indigo-end));
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.65);
+    }
+
+    .highlight-item h4 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .highlight-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-pill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .skill-pill-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      background: rgba(23, 34, 62, 0.9);
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .skill-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      color: #c4b5fd;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+    }
+
+    .skill-note {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    .skill-progress-wrap {
+      margin-top: 6px;
+    }
+
+    .skill-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .skill-progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
+    }
+
+    .skill-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--violet-start), var(--indigo-end));
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(17, 26, 48, 0.75);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      color: #ffffff;
+      border-color: var(--border-accent);
+    }
+
+    .filter-btn.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--violet-start), var(--violet-mid));
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .project-card.hidden-project {
+      display: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(129, 140, 248, 0.45);
+      box-shadow: 0 16px 34px rgba(2, 6, 23, 0.45);
+    }
+
+    .project-cover-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #0a1020;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35);
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(17, 26, 48, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .browser-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .browser-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .browser-dot.red { background: #ef4444; }
+    .browser-dot.yellow { background: #f59e0b; }
+    .browser-dot.green { background: #22c55e; }
+
+    .browser-address {
+      flex: 1;
+      min-width: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(12, 19, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.7rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .live-site-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      flex-shrink: 0;
+    }
+
+    .live-site-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    .browser-viewport {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    }
+
+    .browser-viewport.modal-viewport {
+      height: 290px;
+    }
+
+    .browser-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+
+    .project-card:hover .browser-viewport img {
+      transform: scale(1.03);
+    }
+
+    .browser-scaled-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      background: #ffffff;
+    }
+
+    .browser-viewport.interactive-enabled .browser-scaled-iframe {
+      pointer-events: auto;
+    }
+
+    .browser-fallback-poster {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.28), rgba(15, 23, 42, 0.95));
+      color: #e2e8f0;
+    }
+
+    .browser-fallback-poster strong {
+      font-size: 0.92rem;
+      color: #ffffff;
+    }
+
+    .browser-fallback-poster span {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      word-break: break-all;
+    }
+
+    .project-category {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #a78bfa;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag-chip {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .project-link-btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .project-link-btn:hover {
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    .project-ext-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-ext-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .project-ext-link:hover {
+      color: #ffffff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info-box {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .email-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(12, 19, 36, 0.75);
+      border: 1px solid var(--border-subtle);
+      margin-top: 14px;
+    }
+
+    .email-address {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--violet-start), var(--violet-mid));
+      flex-shrink: 0;
+      transition: filter var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .copy-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.925rem;
+      color: #ffffff;
+      background: rgba(12, 19, 36, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control::placeholder {
+      color: #64748b;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    textarea.form-control {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #a7f3d0;
+      min-height: 20px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 36px;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       Project Preview Modal & Toast Notification
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 16, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #111a30;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      animation: modalPop 0.22s ease-out;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      color: #ffffff;
+      background: rgba(124, 58, 237, 0.3);
+    }
+
+    .modal-highlights {
+      margin: 16px 0 20px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .modal-highlights li {
+      margin-bottom: 7px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #17223e;
+      color: #ffffff;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-mini {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-mini:hover {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       WhatsApp Chat Widget & Direct Buttons
+       ========================================================================== */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.865rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.42);
+    }
+
+    .wa-widget-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 180;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .wa-chat-drawer {
+      width: 330px;
+      max-width: calc(100vw - 36px);
+      background: #111a30;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+      display: none;
+      flex-direction: column;
+      animation: modalPop 0.2s ease-out;
+    }
+
+    .wa-chat-drawer.open {
+      display: flex;
+    }
+
+    .wa-drawer-header {
+      background: linear-gradient(135deg, #065f46 0%, #15803d 100%);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .wa-drawer-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #0c1324;
+    }
+
+    .wa-bubble {
+      background: #17223e;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px 14px 14px 4px;
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .wa-quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wa-prompt-chip {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      transition: all var(--transition-fast);
+    }
+
+    .wa-prompt-chip:hover {
+      background: rgba(22, 163, 74, 0.28);
+      color: #ffffff;
+    }
+
+    .wa-fab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.42);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .wa-fab-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(22, 163, 74, 0.55);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 920px) {
+      .nav-group {
+        display: none;
+      }
+
+      .nav-pill-bar {
+        padding: 6px 10px;
+        min-height: 54px;
+      }
+
+      .brand-emblem {
+        width: 68px;
+        height: 68px;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-cta-pill {
+        padding: 9px 20px;
+        font-size: 0.85rem;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .section-block {
+        padding: 68px 0;
+      }
+
+      .wa-widget-container {
+        bottom: 16px;
+        right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Pill Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <nav class="nav-pill-bar" aria-label="Primary Navigation">
+        <!-- Left Navigation Group -->
+        <ul class="nav-group nav-group-left" id="desktopNavLeft">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About Me</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+        </ul>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Center Overflowing Circular Brand Emblem -->
+        <a href="#home" class="brand-emblem" aria-label="Epaphras Muuo Home">
+          <div class="brand-emblem-inner">
+            <span class="brand-emblem-initials">EM</span>
+            <span class="brand-emblem-sub">MUUO</span>
+          </div>
+        </a>
+
+        <!-- Right Navigation Group + Prominent CTA Pill -->
+        <ul class="nav-group nav-group-right" id="desktopNavRight">
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-cta-pill">Contact and Hire Me</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#home" class="mobile-nav-link active">Home</a>
+        <a href="#about" class="mobile-nav-link">About Me</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#contact" class="mobile-nav-link mobile-cta-link">Contact and Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (#home) -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Hi, I'm <span class="hero-name-gradient" id="heroDisplayName">Epaphras Muuo</span>
+          </h1>
+          <h2 class="hero-subtitle" id="heroDisplayRole">Fullstack Developer and Designer</h2>
+          <p class="hero-bio" id="heroDisplayBio">
+            I build exceptional digital experiences that are fast and accessible. Let's create something amazing together.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" id="hireMeBtn" class="btn-primary-pill">Hire Me</a>
+            <a href="#projects" class="btn-secondary-pill">View Work</a>
+            <a href="#" id="heroWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" aria-label="Chat with me on WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.82 2.03.96.3.15.49.22.56.35.08.13.08.73-.16 1.41z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <img
+                id="heroAvatarImg"
+                src="me.jpg"
+                alt="Epaphras Muuo — Frontend Developer"
+                onerror="handleAvatarError()"
+              />
+              <div id="heroAvatarFallback" class="avatar-fallback" aria-hidden="true">
+                EM
+                <span>Epaphras Muuo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (#about) -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Crafting thoughtful interfaces with fullstack precision</h2>
+          <p class="section-desc">
+            Focused on responsive layout architecture, semantic accessibility, and smooth micro-interactions that feel effortless across every screen size.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-text">
+            <p>
+              I'm <span id="aboutDisplayName">Epaphras Muuo</span>, a fullstack developer passionate about turning complex product ideas into clean, intuitive web applications. I care deeply about typographic hierarchy, balanced spacing, and interfaces that respond immediately to user intent.
+            </p>
+            <p>
+              Whether collaborating with product designers on a design system or building interactive React components from scratch, I prioritize maintainability, WCAG accessibility standards, and crisp visual polish.
+            </p>
+          </div>
+
+          <div class="glass-card highlights-list">
+            <div class="highlight-item">
+              <span class="highlight-dot"></span>
+              <div>
+                <h4>Accessibility First</h4>
+                <p>Semantic markup, keyboard focus management, and high-contrast readability built in.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-dot"></span>
+              <div>
+                <h4>Responsive Craftsmanship</h4>
+                <p>Fluid grids and adaptive layouts engineered for mobile, tablet, and widescreen displays.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-dot"></span>
+              <div>
+                <h4>Performance & Speed</h4>
+                <p>Clean asset loading, smooth CSS transitions, and lightweight interactions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (#skills) -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Skills & Stack</span>
+          <h2 class="section-title">Frontend & UI capabilities</h2>
+          <p class="section-desc">
+            Core technologies and engineering practices I use to design, build, and refine modern web interfaces.
+          </p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section (#projects) -->
+    <section id="projects" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Selected Work</span>
+          <h2 class="section-title">Featured frontend projects</h2>
+          <p class="section-desc">
+            Explore recent UI builds, interactive web apps, and component libraries. Click any card to inspect details.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="webapp">Web Apps</button>
+          <button type="button" class="filter-btn" data-filter="Architecture">Architecture</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section (#contact) -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Let's build something together</h2>
+          <p class="section-desc">
+            Available for frontend roles, UI engineering collaborations, and select freelance projects.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info-box">
+            <div>
+              <h3 style="font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Direct Contact</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Prefer instant chat or email? Message me directly on WhatsApp or copy my email below.
+              </p>
+              <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="#" id="contactWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.82 2.03.96.3.15.49.22.56.35.08.13.08.73-.16 1.41z"/>
+                  </svg>
+                  <span>Chat With Me on WhatsApp</span>
+                </a>
+              </div>
+              <div class="email-copy-row">
+                <span class="email-address" id="contactEmail">epaphrasmuuo@gmail.com</span>
+                <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+              </div>
+              <div class="email-copy-row" style="margin-top: 10px;">
+                <span class="email-address" id="contactPhoneDisplay">0739140287</span>
+                <a href="tel:+254739140287" id="callPhoneLink" class="copy-btn" style="text-align: center;">Call</a>
+              </div>
+            </div>
+
+            <div style="padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.1);">
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">Typical response time: within 24 hours</p>
+              <div class="social-row">
+                <a href="epaphrasmuuo-oss" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.02c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.79.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                </a>
+                <a href="epaphrasmuuo" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="glass-card" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="senderName" class="form-label">Your Name</label>
+              <input type="text" id="senderName" name="name" class="form-control" placeholder="Eg.  Alex Morgan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail" class="form-label">Email Address</label>
+              <input type="email" id="senderEmail" name="email" class="form-control" placeholder="Eg.  alex@company.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage" class="form-label">Message</label>
+              <textarea id="senderMessage" name="message" class="form-control" placeholder="Tell me about your project or role..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary-pill">Send Message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="yearSpan"></span> <span id="footerDisplayName">Epaphras Muuo</span> — Fullstack Developer and Designer.</p>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <div id="modalPreviewContainer" style="margin-bottom: 18px; padding-right: 28px;"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+        <span class="project-category" id="modalCategory" style="margin-bottom: 0;"></span>
+        <div id="modalViewSwitchWrap" style="display: none; gap: 6px;">
+          <button type="button" class="btn-mini" id="modalModeScreenshotBtn">Screenshot View</button>
+          <button type="button" class="btn-mini" id="modalModeLiveBtn">Interactive Live Site</button>
+        </div>
+      </div>
+      <h3 class="project-title" id="modalTitle" style="font-size: 1.35rem;"></h3>
+      <p class="project-desc" id="modalDesc"></p>
+
+      <ul class="modal-highlights" id="modalHighlights"></ul>
+
+      <div class="project-tags" id="modalTags" style="margin-bottom: 22px;"></div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="#" id="modalLiveLink" target="_blank" rel="noopener noreferrer" class="btn-primary-pill" style="display: none;">Visit Live Site &nearr;</a>
+        <a href="#" id="modalRepoLink" target="_blank" rel="noopener noreferrer" class="btn-secondary-pill" style="display: none;">GitHub Repo</a>
+        <a href="#contact" id="modalInquireBtn" class="btn-secondary-pill">Discuss Similar Project</a>
+        <button type="button" id="modalDoneBtn" class="btn-secondary-pill">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Chat Widget -->
+  <div class="wa-widget-container" id="waWidgetContainer">
+    <div class="wa-chat-drawer" id="waChatDrawer" role="region" aria-label="WhatsApp Chat Drawer">
+      <div class="wa-drawer-header">
+        <div>
+          <div style="font-weight: 700; font-size: 0.95rem;" id="waDrawerName">Chat with Epaphras Muuo</div>
+          <div style="font-size: 0.74rem; opacity: 0.9;" id="waDrawerSub">0739140287 • Typically replies within a few hours</div>
+        </div>
+        <button type="button" id="closeWaDrawerBtn" aria-label="Close WhatsApp Chat" style="color: #ffffff; font-size: 1.35rem; line-height: 1;">&times;</button>
+      </div>
+      <div class="wa-drawer-body">
+        <div class="wa-bubble" id="waDrawerWelcome">
+          Hi there! 👋 Have a frontend project or role in mind? Pick a quick topic or write your message below to start a WhatsApp chat.
+        </div>
+        <div class="wa-quick-prompts" id="waQuickPrompts">
+          <button type="button" class="wa-prompt-chip" data-wa-prompt="Hi Epaphras! I have a Project Inquiry and would love to discuss details.">Project Inquiry</button>
+          <button type="button" class="wa-prompt-chip" data-wa-prompt="Hi Epaphras! We're looking to Hire for Frontend development.">Hire for Frontend</button>
+          <button type="button" class="wa-prompt-chip" data-wa-prompt="Hi Epaphras! Could I Request a Quote for a website build?">Request Quote</button>
+        </div>
+        <textarea id="waCustomMessage" class="form-control" style="min-height: 74px; font-size: 0.85rem;" placeholder="Type your WhatsApp message..."></textarea>
+        <button type="button" class="btn-whatsapp" id="sendWaChatBtn" style="width: 100%;">
+          <span>Start Chat on WhatsApp</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="wa-fab-btn" id="toggleWaWidgetBtn" aria-expanded="false" aria-controls="waChatDrawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.82 2.03.96.3.15.49.22.56.35.08.13.08.73-.16 1.41z"/>
+      </svg>
+      <span>Chat on WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
+
+  <script>
+    // Avatar fallback handler if external portrait cannot load offline
+    function handleAvatarError() {
+      const img = document.getElementById('heroAvatarImg');
+      const fallback = document.getElementById('heroAvatarFallback');
+      if (img) img.style.display = 'none';
+      if (fallback) fallback.style.display = 'flex';
+    }
+
+    // Multi-provider screenshot fallback handler for live website previews
+    function handleLiveScreenshotError(imgEl) {
+      if (!imgEl) return;
+      const step = Number(imgEl.dataset.fallbackStep || '0');
+      const liveUrl = imgEl.dataset.liveUrl || '';
+      if (step === 0 && liveUrl) {
+        imgEl.dataset.fallbackStep = '1';
+        imgEl.src = `https://image.thum.io/get/width/1200/crop/800/${liveUrl}`;
+        return;
+      }
+      const viewport = imgEl.parentElement;
+      if (viewport) {
+        const title = imgEl.alt || 'Live Project';
+        const domain = liveUrl.replace(/^https?:\/\//i, '').replace(/\/.*$/, '') || 'Live Website Preview';
+        viewport.innerHTML = `
+          <div class="browser-fallback-poster">
+            <strong>${title}</strong>
+            <span>${domain}</span>
+          </div>
+        `;
+      }
+    }
+
+    (function () {
+      const PROFILE = {
+        name: 'Epaphras Muuo',
+        role: 'Frontend Developer',
+        bio: "I build exceptional digital experiences that are fast, accessible, and visually appealing. Let's create something amazing together.",
+        avatarUrl: 'IMG_5193.jpg',
+        whatsappNumber: '0739140287',
+        whatsappGreeting: 'Hi Epaphras! I visited your portfolio and would love to discuss a project.',
+        email: 'epaphrasmuuo@gmail.com'
+      };
+
+      const SKILLS = [
+        { name: 'HTML & Semantic UI', category: 'Frontend', percent: 70, note: 'Accessible landmarks, forms, and clean document structure.' },
+        { name: 'Web Programming', category: 'Web', percent: 88, note: 'Accessible and user friendlly and navigable websites.' },
+        { name: 'Computer Aided Design', category: 'Architecture', percent: 90, note: 'Creating homes that fit your dream(You Dream, I Build).' },
+        { name: 'Sound Engeneering', category: 'Audio', percent: 96, note: 'Producing Clear and clean sound that is comfortable for thy ears.' },
+        { name: 'Videograpphy and Livestreaming', category: 'Graphics', percent: 96, note: 'Professional and crystal clear image and image covering and production.' },
+        { name: 'Poster Making', category: 'Graphics', percent: 76, note: 'Making your event well advertised through posters.' },
+      ];
+
+      const PROJECTS = [
+        {
+          id: 'counselling',
+          category: 'webapp',
+          categoryLabel: 'Web Apps',
+          title: 'HEAVEN AND EARTH COUNSELLING CENTER',
+          desc: 'Responsive fullstack, user interactive counselling platform offering support to different lifestyle and life dilemas.',
+          tags: ['index.html', 'style.css', 'script.js'],
+          liveUrl: 'https://heaven-and-earth-counselling-center.netlify.app/',
+          repoUrl: 'https://heaven-and-earth-counselling-center.netlify.app/',
+          coverImage: 'hne.jpg',
+          highlights: [
+            'Offers couples counselling.',
+            'Trauma relief.',
+            'Ministry Support.'
+          ]
+        },
+
+        {
+          id: 'prayer center',
+          category: 'webapp',
+          categoryLabel: 'Web Apps',
+          title: 'BETHEL PRAYER AND WORSHIP CENTER',
+          desc: 'Comming up soon.',
+          tags: ['index.html', 'style.css', 'script.js'],
+          liveUrl: '',
+          repoUrl: '',
+          coverImage: 'bpc.jpg',
+          highlights: [
+            'Church Based interface.',
+            '........',
+            '..........'
+          ]
+        },
+
+        {
+          id: 'poster',
+          category: 'Graphics',
+          categoryLabel: 'Graphics',
+          title: 'Utamaduni Day',
+          desc: '',
+          tags: [],
+          liveUrl: '',
+          repoUrl: '',
+          coverImage: 'pst.jpg',
+          highlights: [
+            '',
+            '',
+            ''
+          ]
+        },
+
+        {
+          id: 'homes',
+          category: 'Architecture',
+          categoryLabel: 'Architecture',
+          title: 'Smart Home',
+          desc: '',
+          tags: [],
+          liveUrl: '',
+          repoUrl: '',
+          coverImage: 'hs.jpg',
+          highlights: [
+            '',
+            '',
+            ''
+          ]
+        },
+
+        {
+          id: 'sound',
+          category: 'Audio',
+          categoryLabel: 'Audio',
+          title: 'Sound Engineer',
+          desc: '',
+          tags: [],
+          liveUrl: '',
+          repoUrl: '',
+          coverImage: 'sd.jpg',
+          highlights: [
+            '',
+            '',
+            ''
+          ]
+        },
+
+        {
+          id: 'live',
+          category: 'Videography and Livestreaming',
+          categoryLabel: 'Videography',
+          title: 'Camera crew',
+          desc: '',
+          tags: [],
+          liveUrl: '',
+          repoUrl: '',
+          coverImage: 'lv.jpg',
+          highlights: [
+            '',
+            '',
+            ''
+          ]
+        },
+      ];
+
+      let activeProjectFilter = 'all';
+
+      // Dynamic Footer Year
+      const yearSpan = document.getElementById('yearSpan');
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+      // Toast helper
+      const toastEl = document.getElementById('toastNotification');
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function formatPhoneForWa(rawPhone) {
+        const digits = String(rawPhone || PROFILE.whatsappNumber).replace(/\D/g, '');
+        if (!digits) return '254739140287';
+        if (digits.startsWith('0') && digits.length === 10) return '254' + digits.slice(1);
+        if ((digits.startsWith('7') || digits.startsWith('1')) && digits.length === 9) return '254' + digits;
+        return digits;
+      }
+
+      function buildWhatsAppUrl(customText) {
+        const cleanNum = formatPhoneForWa(PROFILE.whatsappNumber);
+        const msg = (customText && customText.trim()) ? customText.trim() : PROFILE.whatsappGreeting;
+        return `https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}`;
+      }
+
+      // Initialize WhatsApp links
+      const defaultWaHref = buildWhatsAppUrl(PROFILE.whatsappGreeting);
+      const heroWaBtn = document.getElementById('heroWhatsappBtn');
+      const contactWaBtn = document.getElementById('contactWhatsappBtn');
+      const waCustomMsg = document.getElementById('waCustomMessage');
+      if (heroWaBtn) heroWaBtn.href = defaultWaHref;
+      if (contactWaBtn) contactWaBtn.href = defaultWaHref;
+      if (waCustomMsg) waCustomMsg.value = PROFILE.whatsappGreeting;
+
+      // Render Skills Grid
+      const skillsGrid = document.getElementById('skillsGrid');
+      function renderSkills() {
+        if (!skillsGrid) return;
+        skillsGrid.innerHTML = SKILLS.map((skill) => {
+          const pct = Math.max(0, Math.min(100, Number(skill.percent) || 0));
+          return `
+            <div class="skill-pill-card">
+              <div class="skill-top">
+                <span class="skill-name">${escapeHtml(skill.name)}</span>
+                <span class="skill-badge">${escapeHtml(skill.category || 'Frontend')}</span>
+              </div>
+              <p class="skill-note">${escapeHtml(skill.note || '')}</p>
+              <div class="skill-progress-wrap">
+                <div class="skill-progress-meta">
+                  <span>Proficiency</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="skill-progress-bar">
+                  <div class="skill-progress-fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Projects Grid
+      const projectsGrid = document.getElementById('projectsGrid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+
+      function categoryToLabel(cat) {
+        if (cat === 'ui') return 'UI & Design';
+        if (cat === 'systems') return 'Systems';
+        return 'Web Apps';
+      }
+
+      function normalizeUrl(rawUrl) {
+        const trimmed = (rawUrl || '').trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
+      }
+
+      function getCleanDomain(url) {
+        if (!url) return 'preview.local';
+        try {
+          return new URL(normalizeUrl(url)).hostname.replace(/^www\./i, '');
+        } catch (_) {
+          return url.replace(/^https?:\/\//i, '').replace(/\/.*$/, '') || 'preview.local';
+        }
+      }
+
+      function getPrimaryLiveScreenshotUrl(liveUrl) {
+        const normalized = normalizeUrl(liveUrl);
+        if (!normalized) return '';
+        return `https://s.wordpress.com/mshots/v1/${encodeURIComponent(normalized)}?w=1280&h=800`;
+      }
+
+      function buildBrowserPreviewHtml(proj, options = {}) {
+        const isModal = Boolean(options.isModal);
+        const forceMode = options.forceMode || '';
+        const liveUrl = normalizeUrl(proj.liveUrl);
+        const customImg = (proj.coverImage || '').trim();
+        const mode = forceMode || proj.previewMode || (liveUrl ? 'auto-screenshot' : (customImg ? 'custom-image' : 'none'));
+
+        if (!liveUrl && !customImg) {
+          return '';
+        }
+
+        const domainLabel = liveUrl ? getCleanDomain(liveUrl) : `${(proj.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.app`;
+        const liveBadgeHtml = liveUrl ? '<span class="live-site-badge">Live Site</span>' : '';
+        const viewportClass = isModal ? 'browser-viewport modal-viewport' : 'browser-viewport';
+
+        let innerContent = '';
+        if (mode === 'live-embed' && liveUrl) {
+          const interactiveClass = isModal ? ' interactive-enabled' : '';
+          innerContent = `
+            <div class="${viewportClass}${interactiveClass}" data-scaled-viewport="true">
+              <iframe
+                src="${escapeHtml(liveUrl)}"
+                title="${escapeHtml(proj.title || 'Live Website Preview')}"
+                class="browser-scaled-iframe"
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              ></iframe>
+            </div>
+          `;
+        } else if (mode === 'custom-image' && customImg) {
+          innerContent = `
+            <div class="${viewportClass}">
+              <img src="${escapeHtml(customImg)}" alt="${escapeHtml(proj.title || 'Project preview')}" loading="lazy" />
+            </div>
+          `;
+        } else if (liveUrl) {
+          const shotUrl = getPrimaryLiveScreenshotUrl(liveUrl);
+          innerContent = `
+            <div class="${viewportClass}">
+              <img
+                src="${escapeHtml(shotUrl)}"
+                data-live-url="${escapeHtml(liveUrl)}"
+                data-fallback-step="0"
+                alt="${escapeHtml(proj.title || 'Live website screenshot')}"
+                loading="lazy"
+                onerror="handleLiveScreenshotError(this)"
+              />
+            </div>
+          `;
+        } else if (customImg) {
+          innerContent = `
+            <div class="${viewportClass}">
+              <img src="${escapeHtml(customImg)}" alt="${escapeHtml(proj.title || 'Project preview')}" loading="lazy" />
+            </div>
+          `;
+        }
+
+        return `
+          <div class="project-cover-wrap">
+            <div class="browser-chrome">
+              <div class="browser-dots" aria-hidden="true">
+                <span class="browser-dot red"></span>
+                <span class="browser-dot yellow"></span>
+                <span class="browser-dot green"></span>
+              </div>
+              <div class="browser-address" title="${escapeHtml(liveUrl || domainLabel)}">${escapeHtml(domainLabel)}</div>
+              ${liveBadgeHtml}
+            </div>
+            ${innerContent}
+          </div>
+        `;
+      }
+
+      function scaleBrowserIframes(rootEl = document) {
+        rootEl.querySelectorAll('[data-scaled-viewport="true"]').forEach((viewport) => {
+          const iframe = viewport.querySelector('.browser-scaled-iframe');
+          if (!iframe) return;
+          const vw = viewport.clientWidth || 340;
+          const scale = vw / 1280;
+          iframe.style.transform = `scale(${scale})`;
+        });
+      }
+
+      window.addEventListener('resize', () => scaleBrowserIframes(), { passive: true });
+
+      function renderProjects() {
+        if (!projectsGrid) return;
+        projectsGrid.innerHTML = PROJECTS.map((proj) => {
+          const isHidden = activeProjectFilter !== 'all' && proj.category !== activeProjectFilter;
+          const coverHtml = buildBrowserPreviewHtml(proj, { isModal: false });
+          const normalizedLive = normalizeUrl(proj.liveUrl);
+          const liveHtml = normalizedLive
+            ? `<a href="${escapeHtml(normalizedLive)}" target="_blank" rel="noopener noreferrer" class="project-ext-link" style="color: #86efac; font-weight: 600;">Live Site &nearr;</a>`
+            : '';
+          const repoHtml = proj.repoUrl
+            ? `<a href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener noreferrer" class="project-ext-link">Code</a>`
+            : '';
+
+          return `
+            <article class="project-card ${isHidden ? 'hidden-project' : ''}" data-category="${escapeHtml(proj.category)}">
+              <div>
+                ${coverHtml}
+                <span class="project-category">${escapeHtml(proj.categoryLabel || categoryToLabel(proj.category))}</span>
+                <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+                <p class="project-desc">${escapeHtml(proj.desc)}</p>
+                <div class="project-tags">
+                  ${(proj.tags || []).map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="project-link-btn open-project-btn" data-id="${escapeHtml(proj.id)}">
+                  View Details <span aria-hidden="true">&rarr;</span>
+                </button>
+                <div class="project-ext-links">
+                  ${liveHtml}
+                  ${repoHtml}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        scaleBrowserIframes(projectsGrid);
+
+        document.querySelectorAll('.open-project-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const project = PROJECTS.find((p) => p.id === btn.dataset.id);
+            if (project) openModal(project);
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      renderSkills();
+      renderProjects();
+
+      // Category filter buttons
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeProjectFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          renderProjects();
+        });
+      });
+
+      // Mobile navigation drawer
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Active navigation link highlighting on scroll (matches pill style)
+      const sections = document.querySelectorAll('section[id]');
+      const desktopNavLinks = document.querySelectorAll('.nav-pill-bar .nav-link');
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 140;
+        let currentId = 'home';
+
+        sections.forEach((sec) => {
+          if (scrollPos >= sec.offsetTop) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        desktopNavLinks.forEach((link) => {
+          const targetId = link.getAttribute('href').replace('#', '');
+          link.classList.toggle('active', targetId === currentId);
+        });
+
+        mobileNavLinks.forEach((link) => {
+          if (link.classList.contains('mobile-cta-link')) return;
+          const targetId = link.getAttribute('href').replace('#', '');
+          link.classList.toggle('active', targetId === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      // Hire Me button quick focus
+      const hireMeBtn = document.getElementById('hireMeBtn');
+      const senderNameInput = document.getElementById('senderName');
+      if (hireMeBtn) {
+        hireMeBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            if (senderNameInput) senderNameInput.focus({ preventScroll: true });
+          }, 450);
+        });
+      }
+
+      // Project Preview Modal logic
+      const modalBackdrop = document.getElementById('projectModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDoneBtn = document.getElementById('modalDoneBtn');
+      const modalInquireBtn = document.getElementById('modalInquireBtn');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalHighlights = document.getElementById('modalHighlights');
+      const modalTags = document.getElementById('modalTags');
+      const modalLiveLink = document.getElementById('modalLiveLink');
+      const modalRepoLink = document.getElementById('modalRepoLink');
+      const modalPreviewContainer = document.getElementById('modalPreviewContainer');
+      const modalViewSwitchWrap = document.getElementById('modalViewSwitchWrap');
+      const modalModeScreenshotBtn = document.getElementById('modalModeScreenshotBtn');
+      const modalModeLiveBtn = document.getElementById('modalModeLiveBtn');
+      let currentModalProject = null;
+
+      function renderModalPreview(project, modeOverride) {
+        if (!modalPreviewContainer) return;
+        const html = buildBrowserPreviewHtml(project, { isModal: true, forceMode: modeOverride });
+        modalPreviewContainer.innerHTML = html;
+        modalPreviewContainer.style.display = html ? 'block' : 'none';
+        scaleBrowserIframes(modalPreviewContainer);
+
+        const activeMode = modeOverride || project.previewMode || 'auto-screenshot';
+        if (modalModeScreenshotBtn && modalModeLiveBtn) {
+          modalModeScreenshotBtn.style.borderColor = activeMode !== 'live-embed' ? '#8b5cf6' : 'rgba(148, 163, 184, 0.18)';
+          modalModeLiveBtn.style.borderColor = activeMode === 'live-embed' ? '#22c55e' : 'rgba(148, 163, 184, 0.18)';
+        }
+      }
+
+      if (modalModeScreenshotBtn) {
+        modalModeScreenshotBtn.addEventListener('click', () => {
+          if (currentModalProject) renderModalPreview(currentModalProject, 'auto-screenshot');
+        });
+      }
+
+      if (modalModeLiveBtn) {
+        modalModeLiveBtn.addEventListener('click', () => {
+          if (currentModalProject) renderModalPreview(currentModalProject, 'live-embed');
+        });
+      }
+
+      function openModal(project) {
+        if (!modalBackdrop) return;
+        currentModalProject = project;
+        const normalizedLive = normalizeUrl(project.liveUrl);
+
+        renderModalPreview(project, '');
+
+        if (modalViewSwitchWrap) {
+          modalViewSwitchWrap.style.display = normalizedLive ? 'flex' : 'none';
+        }
+
+        modalCategory.textContent = project.categoryLabel || categoryToLabel(project.category);
+        modalTitle.textContent = project.title;
+        modalDesc.textContent = project.desc;
+        modalHighlights.innerHTML = (project.highlights || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+        modalTags.innerHTML = (project.tags || []).map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join('');
+
+        if (modalLiveLink) {
+          if (normalizedLive) {
+            modalLiveLink.href = normalizedLive;
+            modalLiveLink.style.display = 'inline-flex';
+          } else {
+            modalLiveLink.style.display = 'none';
+          }
+        }
+        if (modalRepoLink) {
+          if (project.repoUrl) {
+            modalRepoLink.href = project.repoUrl;
+            modalRepoLink.style.display = 'inline-flex';
+          } else {
+            modalRepoLink.style.display = 'none';
+          }
+        }
+
+        modalBackdrop.classList.add('open');
+        requestAnimationFrame(() => scaleBrowserIframes(modalPreviewContainer));
+        if (closeModalBtn) closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        if (modalBackdrop) modalBackdrop.classList.remove('open');
+      }
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeModal);
+      if (modalInquireBtn) modalInquireBtn.addEventListener('click', closeModal);
+
+      if (modalBackdrop) {
+        modalBackdrop.addEventListener('click', (e) => {
+          if (e.target === modalBackdrop) closeModal();
+        });
+      }
+
+      // ========================================================================
+      // WhatsApp Floating Widget Logic
+      // ========================================================================
+      const toggleWaWidgetBtn = document.getElementById('toggleWaWidgetBtn');
+      const waChatDrawer = document.getElementById('waChatDrawer');
+      const closeWaDrawerBtn = document.getElementById('closeWaDrawerBtn');
+      const waCustomMessage = document.getElementById('waCustomMessage');
+      const sendWaChatBtn = document.getElementById('sendWaChatBtn');
+
+      function setWaDrawerOpen(open) {
+        if (!waChatDrawer || !toggleWaWidgetBtn) return;
+        waChatDrawer.classList.toggle('open', open);
+        toggleWaWidgetBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      if (toggleWaWidgetBtn) {
+        toggleWaWidgetBtn.addEventListener('click', () => {
+          const next = !waChatDrawer.classList.contains('open');
+          setWaDrawerOpen(next);
+        });
+      }
+
+      if (closeWaDrawerBtn) {
+        closeWaDrawerBtn.addEventListener('click', () => setWaDrawerOpen(false));
+      }
+
+      document.querySelectorAll('.wa-prompt-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (waCustomMessage) {
+            waCustomMessage.value = chip.dataset.waPrompt || '';
+            waCustomMessage.focus();
+          }
+        });
+      });
+
+      if (sendWaChatBtn) {
+        sendWaChatBtn.addEventListener('click', () => {
+          const url = buildWhatsAppUrl(waCustomMessage ? waCustomMessage.value : '');
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modalBackdrop && modalBackdrop.classList.contains('open')) closeModal();
+          if (waChatDrawer && waChatDrawer.classList.contains('open')) setWaDrawerOpen(false);
+        }
+      });
+
+      // Copy email button
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const contactEmail = document.getElementById('contactEmail');
+      if (copyEmailBtn && contactEmail) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = contactEmail.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => {
+              showToast('Email copied to clipboard');
+            }).catch(() => {
+              fallbackCopy(email);
+            });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied to clipboard');
+        } catch (_) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(temp);
+      }
+
+      // Contact form handling
+      const contactForm = document.getElementById('contactForm');
+      const formStatus = document.getElementById('formStatus');
+
+      if (contactForm && formStatus) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('senderName').value.trim();
+          const emailVal = document.getElementById('senderEmail').value.trim();
+          const msgVal = document.getElementById('senderMessage').value.trim();
+
+          if (!nameVal || !emailVal || !msgVal) {
+            formStatus.style.color = '#fca5a5';
+            formStatus.textContent = 'Please fill in your name, email, and message.';
+            return;
+          }
+
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(emailVal)) {
+            formStatus.style.color = '#fca5a5';
+            formStatus.textContent = 'Please enter a valid email address.';
+            return;
+          }
+
+          formStatus.style.color = '#a7f3d0';
+          formStatus.textContent = `Thanks, ${nameVal}! Your message has been received and ${PROFILE.name} will reply soon.`;
+          showToast('Message sent successfully');
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
